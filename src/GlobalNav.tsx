@@ -493,7 +493,7 @@ function ModernNav({
                       </Heading>
                       <View as="div" borderWidth="small 0 0 0" />
                     </div>
-                    <div className="subnav-drilldown" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+                    <div className="subnav-drilldown subnav-course" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
                       <Drilldown
                         key="course"
                         rootPageId="course"

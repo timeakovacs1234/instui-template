@@ -8,6 +8,12 @@ body {
   background: transparent !important;
 }
 
+/* Course menu: InstUI only reserves room for one small icon after the label, but the eye and check
+   icons are bigger, so long labels such as "Announcements" ran under them. Reserve room for both. */
+.subnav-course [class*='optionItem__container'] {
+  padding-inline-end: 4rem !important;
+}
+
 /* Keyboard focus for the Light and Dark global nav buttons. */
 .gnav-item:focus-visible {
   outline: 2px solid currentColor;
