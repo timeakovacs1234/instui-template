@@ -261,7 +261,7 @@ Short notes, one block per component. Treat prop names here as a guide and confi
 
 ### Button
 - Package 11.7.11: in package as v2 (ui-buttons, `Button/v2`). v2 adds `size` condensedSmall|condensedMedium; v1 has only small|medium|large.
-- Figma: none in the summaries (a Button page may be among the unread node ids).
+- Figma: Buttons page (3313:7297), read 2026-12-08, summary in `docs/components.md`. Figma variants primary, secondary, tertiary, ghost, success, destructive, ai, onColor map to the package `color` values (`primary`, `secondary`, `success`, `danger`, `ai-primary`, `ai-secondary`, `primary-inverse`); the package has no tertiary or ghost, no loading, success or error state and no trailing icon prop (December 2026 Figma release). Until the package adds them, build from the package and say what differs.
 - Docs status: current. Guidelines: Title Case text, 20 characters maximum, one `primary` per section, `primary-inverse` with `focusColor="info"` on colored or dark backgrounds, backgroundless (`withBackground={false}`) sparingly.
 - Use: build with `Button` `color` primary|primary-inverse|secondary (default)|success|danger|ai-primary|ai-secondary, `size`, `renderIcon`, `display`, `textAlign`, `interaction` enabled|disabled|readonly, `href`. No `withBorder` on Button. Icon-only buttons use IconButton with `screenReaderLabel`.
 

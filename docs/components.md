@@ -1,6 +1,6 @@
 # InstUI component reference
 
-Summarized from the Figma file "InstUI Component Library" (key `5WFqF3HVlNdfcJooCaiFoh`), read on 2026-10-14. Node ids are in brackets; open one with
+Summarized from the Figma file "InstUI Component Library" (key `5WFqF3HVlNdfcJooCaiFoh`), read on 2026-10-14. Refreshed on 2026-12-08 for the December release (Buttons, Global Nav, form field messages; see the sections below). Node ids are in brackets; open one with
 `https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?node-id=<id with - instead of :>`.
 
 These are paraphrased summaries, not the full guidelines. Check the Figma page when a detail matters.
@@ -56,6 +56,31 @@ Every component page shows four themes. Some pages name them light, dark, legacy
 - Don't use: for one parent level (Link or back action); flat siblings (Tabs); paging (Pagination); hierarchies deeper than 6 (truncate the middle or rethink).
 - Best practices: below the global nav, above the page heading. Show every level from root to current. Every parent is a Link; the current level isn't interactive. Reuse the label the user clicked, keep labels short, truncate the middle if it wraps. small for dense surfaces and modal headers, medium default, large for landing pages; one size per surface. Current-level icon off by default.
 - Accessibility: labels match the destination. Style the current level differently (weight or color). Don't rely on the separator to show hierarchy.
+
+### Buttons (3313:7297), read 2026-12-08, release of 2026-12
+- Variants: variant = primary, secondary, tertiary, ghost, successPrimary, successSecondary, destructivePrimary, destructiveSecondary, aiPrimary, aiSecondary, onColorPrimary, onColorSecondary. size = small (32px), medium (40px, default), large (48px). state = base, hover, active, pressed, disabled, **loading, success, error (new)**. shape = base, circle (icon buttons). Other parts: Icon Button, Toggle Button, Close Button, Condensed Button (only for use inside inputs), button group.
+- New in this release: loading state with success and error follow-ups (always an icon plus visible text, one width for all states, use for one user-started action with an unknown wait; fast responses should not flash an indicator; not a replacement for skeletons); ghost variant; trailing icon (for directional cues such as arrows, not decoration).
+- Use when: an action changes state, submits or starts a process. Don't use: pure navigation (Link), inline in prose (Link), persistent preferences (Switch), one choice from a set (RadioGroup).
+- Best practices: one primary per view. Secondary supports it (Cancel next to Save). Tertiary for low-emphasis actions. Success and destructive variants only for those meanings, destructive always with a confirmation. AI variants only for AI actions. Labels are verb + noun, under five words. Don't mix sizes in a group. Set size through the property. Full width at 414px viewports or less. Disabled needs a visible reason nearby. Error says what failed and what to do next.
+- Accessibility: the label is the accessible name; Icon Button needs a screen-reader label. For a pending action use aria-disabled instead of native disabled, keep focus visible, announce status through a polite live region, and honor reduced motion.
+- Old outlined buttons map like this: primary outlined becomes tertiary, success and danger outlined become the secondary semantic variants, secondary outlined is deprecated, primary inverse ghost becomes onColor secondary.
+- Not yet in the package: Button v2 in 11.7.11 has no loading, success or error state, no ghost variant and no trailing icon prop (only `renderIcon`). See `docs/compare.md`.
+
+### Global Nav (23345:195039), read 2026-12-08, release of 2026-12
+- Parts: GlobalNav desktop (beta) and mobile (beta), logo, MainNav items, SubNav, collapse buttons (rail and sub nav), account item pinned to the bottom (with a switcher variant for several institutions).
+- SubNav types: navigation (fewer than 20 items), **searchable-navigation (new; 20 or more items, search field at the top, a Current item group, a Favorite items group, an Other items group, a "Showing N of M" load-more footer, and base, empty and loading states; showCurrentItem and showFavoriteItems turn groups off)**, custom (slot, for migration only), account.
+- **Custom logo (new):** the logo area is a slot so a product or an institution can replace the Canvas logo. Don't ship the Canvas logo in another product.
+- Behavior: one subNav open at a time. It closes with its collapse button or when a MainNav item without a subNav is picked. Current page beats active beats hover beats default. Courses and the page are both selected when you are on a course page. Save the collapsed choice, never collapse on load. Aim for 7 or fewer items per level. Badges only for time-sensitive, user-owned counts; on the icon when minimized.
+- Tabs that navigate to separate pages belong in the subNav; tabs that change the view of the same content stay tabs.
+- Mobile: items move into a full-screen menu, each subNav level replaces the one before with a back button, the collapse button becomes close.
+- Open comments on the page (still in design review): hasSubLevel for custom items, collapse button position, hover growth of the rail.
+- The repo's `src/GlobalNav.tsx` was built from the earlier Multilevel Navigation Flow frames. It doesn't have the searchable sub nav or the logo slot yet.
+
+### Form field messages (FormField components, 5222:4884), read 2026-12-08, release of 2026-12
+- .FormFieldMessage has type = hint, success, error, each with color = base or **on-color (new)**, plus .FormFieldLabel and .FormFieldReadonlyLabel. Use the on-color messages when a form sits on a saturated or inverse surface.
+
+### Icons, release of 2026-12
+- The release notes mention filled icons for Mastery. In the Icons page (2106:6124) I found 20 icons in a "Solid icons" group (bell, bookmark, heart, star, thumbs and so on) and none named Mastery, so I couldn't confirm which icons are the new ones. Ask for a link to the frame.
 
 ### Calendar (12371:6675)
 - Variants: withYearPicker = true, false. Day: isSelected, isToday, isVisibleMonth, state = enabled, disabled. Header: base, year picker.
@@ -260,6 +285,6 @@ Every component page shows four themes. Some pages name them light, dark, legacy
 
 These links were too large for the Figma connector. Send links to smaller frames inside them to read them.
 
-- 2633:1827, 2841:2498, 2943:9029, 3313:7297, 6771:3002, 7741:12636, 7921:8240, 23345:195039, 28690:11666
+- Text Input 2633:1827, Spinner 2841:2498, Link 2943:9029, Radio Input 6771:3002, Popover 7741:12636, Modal 7921:8240, Select 28690:11666 (Buttons 3313:7297 and Global Nav 23345:195039 were read on 2026-12-08; their metadata is huge, so only variants and text notes were read, not layouts)
 - Partly read: Avatar (0:1), Spinner (38789:136556, only one theme preview), Tag (no guidelines on the page), Tray (no guidelines on the page)
 - Too large earlier: Color (2508:239), Theming (8110:35817). The Wrapper page (22967:72736, includes the examples 23002:87182) was read section by section on 2026-10-15.
