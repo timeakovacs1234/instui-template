@@ -1,5 +1,5 @@
 # Builds the prototype and publishes it to GitHub Pages on every push to canvas-redesign or main.
-# It can also be started by hand: GitHub > Actions > "Publish to GitHub Pages" > Run workflow.
+# It can also be started by hand once this file is on the default branch: Actions > Run workflow.
 # The build uses a relative base path (see vite.config.ts), so it works under any repository name.
 name: Publish to GitHub Pages
 
@@ -18,21 +18,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
