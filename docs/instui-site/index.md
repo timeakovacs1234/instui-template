@@ -1,10 +1,10 @@
 # Instructure UI (InstUI) - React Component Library
 
-- version 11.7.11 
+- version 11.7.12 
 
 - Instructure UI (InstUI) is a comprehensive React component library.
 
-- All component documentation below always reflects the latest InstUI version noted above (11.7.11). Props, types, and examples describe this version.
+- All component documentation below always reflects the latest InstUI version noted above (11.7.12). Props, types, and examples describe this version.
 
 ## Documentation
 
@@ -25,6 +25,11 @@
 - [Server side rendering](./server-side-rendering.md): SSR with Next.js requires wrapping the app with `InstUISettingsProvider` for deterministic ID generation. Avoid `@instructure/ui` meta-package; install only needed packages. CodeEditor isn't SSR-compatible and must be dynamically imported.
 - [Theming](./theming.md)
 - [Using icons](./UsingIcons.md): Guidelines for using icons with proper accessibility roles, size variants, and color options. Line icons for light backgrounds, solid for dark backgrounds. Icons scale with parent font-size by default.
+
+#### Upgrading
+
+- [Upgrade guide v11](./upgrade-guide-v11.md): v11 removes deprecated APIs: `InstUISettingsProvider` `as` prop, Table props (use context), and global theming (`canvas.use()`). Codemods automate most changes. Check for API changes like `getComputedStyle` returning `undefined` and TimeSelect behavior on clear.
+- [Upgrade guide](./upgrade-guide.md): Upgrade from the `/v11_6` to the `/v11_7` components. Covers the new token-based theming engine (runs side-by-side with the legacy one), the switch to Lucide-based icons, central focus rings via `SharedTokens`, codemods (`updateInstUIImportVersions`, `migrateToNewIcons`, `multiVersionThemeVariablesCodemod`) and per-component breaking changes.
 
 ### Components
 

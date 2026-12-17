@@ -161,7 +161,23 @@ type: example
       partridges:
         count: 1
         location: "a pear tree"
-      turtle-doves: two`
+      turtle-doves: two`,
+    python: `def fizzbuzz(limit: int) -> list[str]:
+    # multiples of 15 must be checked before 3 and 5
+    result = []
+    for n in range(1, limit + 1):
+        if n % 15 == 0:
+            result.append('FizzBuzz')
+        elif n % 3 == 0:
+            result.append('Fizz')
+        elif n % 5 == 0:
+            result.append('Buzz')
+        else:
+            result.append(str(n))
+    return result
+
+
+print(fizzbuzz(15))`
   }
 
   const languageMap = {
@@ -176,7 +192,8 @@ type: example
     shell: languages.shell,
     bash: languages.shell,
     yml: languages.yml,
-    yaml: languages.yml
+    yaml: languages.yml,
+    python: languages.python
   }
 
   const LanguageExamples = () => {
@@ -803,7 +820,7 @@ Nisi anim cupidatat excepteur officia.
 | Component | Prop | Type | Required | Default | Description |
 |-----------|------|------|----------|---------|-------------|
 | SourceCodeEditor | label | `string` | Yes | - | The label text that screen readers will read when this component gets focus. |
-| SourceCodeEditor | language | `\| 'sh' \| 'js' \| 'json' \| 'javascript' \| 'jsx' \| 'shell' \| 'css' \| 'html' \| 'markdown' \| 'yaml' \| 'yml' \| 'bash'` | No | `'jsx'` | The language to use (adds autocomplete and syntax highlighting). |
+| SourceCodeEditor | language | `\| 'sh' \| 'js' \| 'json' \| 'javascript' \| 'jsx' \| 'shell' \| 'css' \| 'html' \| 'markdown' \| 'yaml' \| 'yml' \| 'bash' \| 'python'` | No | `'jsx'` | The language to use (adds autocomplete and syntax highlighting). |
 | SourceCodeEditor | readOnly | `boolean` | No | `false` | This disables editing of the editor content by the user and API calls. __Note:__ The editor is still focusable in readOnly mode. Read more at the [codemirror documentation](https://codemirror.net/6/docs/ref/#state.EditorState%5EreadOnly). |
 | SourceCodeEditor | editable | `boolean` | No | `true` | Controls whether the editor content DOM is editable. __Note:__ When set to false, the editor is not focusable. (This doesn't affect API calls that change the editor content, e.g.: copy-paste, even when those are bound to keys or buttons.) Read more at the [codemirror documentation](https://codemirror.net/6/docs/ref/#view.EditorView%5Eeditable). |
 | SourceCodeEditor | lineNumbers | `boolean` | No | `false` | Whether to display the line numbers in the gutter |

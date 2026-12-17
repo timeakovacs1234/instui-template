@@ -22,7 +22,7 @@ steps in plain language and run commands for them where possible.
 
 - Use only components from the InstUI package. Import from `@instructure/ui/v11_7` (the default
   `@instructure/ui` entry has no `light` or `dark` themes).
-- Keep `@instructure/ui` pinned to `11.7.11`, the latest release (checked 2026-12-02). Never use `11.7.9`:
+- Keep `@instructure/ui` pinned to `11.7.11`, the version the upstream template uses (checked 2026-12-17). Never use `11.7.9`:
   it is a failed release with a broken package. 11.7.10 added Card, 11.7.11 added ImageCard, SkeletonLoader
   and the work-in-progress GlobalNav.
 - No hard-coded colors, fonts, or spacing. Use component props and theme tokens so all three
@@ -163,7 +163,7 @@ steps in plain language and run commands for them where possible.
   button heights, input and table padding, modal padding) is in `docs/component-spacing.md`.
 - For props, examples and details of any component or guide, read the matching file in
   `docs/instui-site/` (a local copy of https://instructure.design/; `index.md` lists everything).
-  That site covers InstUI 11.7.11, the same version as this repo. To refresh the copy, download
+  That site covers InstUI 11.7.11, the same version as this repo (copy refreshed 2026-12-17). To refresh it, download
   https://instructure.design/markdowns/documentation.zip into a new folder and replace the files.
 - Mock content is realistic and synthetic, never lorem ipsum.
 
