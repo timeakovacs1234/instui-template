@@ -10,7 +10,7 @@ When the library is updated, re-read these and refresh `docs/components.md`. Rea
 | Guides | Color | [2508-239](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2508-239) |
 | Guides | Theming | [8110-35817](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=8110-35817) |
 | Guides | Guides page | [2278-3029](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2278-3029) |
-| Guides | Unknown (very large) | [15428-2257](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=15428-2257) |
+| Guides | Library Usage Guide | [15428-2257](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=15428-2257) |
 | Layout | Wrapper Guide | [26976-134014](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=26976-134014) |
 | Layout | Wrapper example layouts and theming | [23002-87182](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=23002-87182) |
 | Layout | Wrapper anatomy (Desktop wrapper) | [29855-46428](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=29855-46428) |
@@ -51,12 +51,14 @@ When the library is updated, re-read these and refresh `docs/components.md`. Rea
 | Components | TopNavBar | [15806-563](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=15806-563) |
 | Components | Tray | [9531-244](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=9531-244) |
 | Components | TreeBrowser | [39952-403](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=39952-403) |
-| Components | Unknown (too large to read) | [2633-1827](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2633-1827) |
-| Components | Unknown (too large to read) | [2841-2498](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2841-2498) |
-| Components | Unknown (too large to read) | [2943-9029](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2943-9029) |
-| Components | Unknown (too large to read) | [3313-7297](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=3313-7297) |
-| Components | Unknown (too large to read) | [6771-3002](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=6771-3002) |
-| Components | Unknown (too large to read) | [7741-12636](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=7741-12636) |
-| Components | Unknown (too large to read) | [7921-8240](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=7921-8240) |
-| Components | Unknown (too large to read) | [23345-195039](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=23345-195039) |
-| Components | Unknown (too large to read) | [28690-11666](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=28690-11666) |
+| Components | Text Input | [2633-1827](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2633-1827) |
+| Components | Spinner (full page) | [2841-2498](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2841-2498) |
+| Components | Link | [2943-9029](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=2943-9029) |
+| Components | Buttons | [3313-7297](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=3313-7297) |
+| Components | Radio Input | [6771-3002](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=6771-3002) |
+| Components | Popover | [7741-12636](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=7741-12636) |
+| Components | Modal | [7921-8240](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=7921-8240) |
+| Components | Global Nav (new) | [23345-195039](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=23345-195039) |
+| Components | Select | [28690-11666](https://www.figma.com/design/5WFqF3HVlNdfcJooCaiFoh/InstUI-Component-Library?m=dev&node-id=28690-11666) |
+
+Page names for the former "Unknown" rows were filled in on 2026-12-08 from the file's page list. Other pages in the file with no link here yet: Drawer Layout (13549:1766), Menu (15052:3130), Stepper (36583:12567), Segmented Control page (38283:36879), Contextual AI (39878:36342), FormField components (5222:4884, read on 2026-12-08), Skeleton Loader (35233:47292), Wrapper (legacy) (15881:3239), Side Navbar (legacy) (14068:4721), the native mobile pages.

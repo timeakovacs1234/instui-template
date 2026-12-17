@@ -40,6 +40,26 @@ function SampleCard({ children }: { children: ReactNode }) {
   )
 }
 
+// Sample page content: two alerts and a card. The gap between them is the InstUI card gap (gap.cards.md),
+// read from the theme so each theme uses its own value.
+function SampleContent() {
+  const t = useSurfaceTokens()
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: t.gapCardsMd }}>
+      <FigmaAlert variant="info" type="floating" dismissible>
+        Floating alert: page-level messages that need prominent placement.
+      </FigmaAlert>
+      <FigmaAlert variant="success" type="inline">
+        Inline alert: messages that live inside a region of the page.
+      </FigmaAlert>
+      <SampleCard>
+        <Heading level="h2">Sample content</Heading>
+        <Text as="p">Sample course data only. Replace this with the screen you want to design.</Text>
+      </SampleCard>
+    </div>
+  )
+}
+
 // Legacy side column (plain content on the page, no card): a section title with a line under it, a
 // short text and full-width buttons. Sample content only.
 function LegacySideColumn() {
@@ -63,7 +83,7 @@ function LegacySideColumn() {
 }
 
 // Legacy "more options" menu (the kebab at the end of a title row).
-function LegacyPageMenu() {
+function LegacyPageMenu({ fullWidth, onToggleWidth }: { fullWidth: boolean; onToggleWidth: () => void }) {
   return (
     <Menu
       placement="bottom end"
@@ -73,6 +93,7 @@ function LegacyPageMenu() {
         </IconButton>
       }
     >
+      <Menu.Item onSelect={onToggleWidth}>{fullWidth ? 'Narrow page width' : 'Expand page width'}</Menu.Item>
       <Menu.Item>Menu action</Menu.Item>
       <Menu.Item>Another menu action</Menu.Item>
     </Menu>
@@ -118,7 +139,7 @@ export default function App() {
             <>
               <Button color="primary">Primary action</Button>
               <Button color="secondary">Secondary action</Button>
-              {!modern && <LegacyPageMenu />}
+              {!modern && <LegacyPageMenu fullWidth={fullWidth} onToggleWidth={() => setFullWidth((v) => !v)} />}
             </>
           }
           showFilters={showFilters}
@@ -142,18 +163,7 @@ export default function App() {
             ) : undefined
           }
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <FigmaAlert variant="info" type="floating">
-              Floating alert: page-level messages that need prominent placement.
-            </FigmaAlert>
-            <FigmaAlert variant="success" type="inline">
-              Inline alert: messages that live inside a region of the page.
-            </FigmaAlert>
-            <SampleCard>
-              <Heading level="h2">Sample content</Heading>
-              <Text as="p">Sample course data only. Replace this with the screen you want to design.</Text>
-            </SampleCard>
-          </div>
+          <SampleContent />
         </DesktopWrapper>
 
         {/* Theme switcher overlay: movable and collapsible (see ThemeSwitcher.tsx) */}
