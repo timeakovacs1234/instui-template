@@ -80,9 +80,11 @@ export type GlobalNavProps = {
   institutionName?: string
   userName?: string
   userRole?: string
+  // Called with the label of the item chosen (a main item, a sub navigation option or a course menu
+  // item). The app shell turns it into a page change when a page exists for it. All themes.
+  onNavigate?: (label: string) => void
   // Legacy only (the Canvas bar, see LegacyNav.tsx). Light and Dark ignore these.
   courseList?: TrayCourse[]
-  onNavigate?: (label: string) => void
   onOpenCourse?: (course: TrayCourse) => void
 }
 
@@ -248,6 +250,7 @@ function ModernNav({
   institutionName = 'Instructure',
   userName = 'User Name',
   userRole = 'student',
+  onNavigate,
 }: GlobalNavProps) {
   const [collapsed, setCollapsed] = useState(false)
   // Which sub navigation is open (null = closed) and which course the user went to.
@@ -422,7 +425,10 @@ function ModernNav({
                   buttonRef={hasSub ? (el) => { coursesButton.current = el } : undefined}
                   onClick={() => {
                     if (hasSub) openedByUser(subNav ? null : course ? 'course' : 'courses')
-                    else openSub(null)
+                    else {
+                      openSub(null)
+                      onNavigate?.(key)
+                    }
                   }}
                 />
               )
@@ -583,6 +589,7 @@ function ModernNav({
                               themeOverride={optionTheme(nav)}
                               key={item.label}
                               id={item.label}
+                              onOptionClick={() => onNavigate?.(item.label)}
                               renderAfterLabel={
                                 <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                                   {item.unpublished && (
@@ -625,7 +632,7 @@ function ModernNav({
                               {label}
                             </Drilldown.Option>
                           ) : (
-                            <Drilldown.Option key={label} id={label} themeOverride={optionTheme(nav)}>
+                            <Drilldown.Option key={label} id={label} onOptionClick={() => onNavigate?.(label)} themeOverride={optionTheme(nav)}>
                               {label}
                             </Drilldown.Option>
                           ),
@@ -644,6 +651,7 @@ function ModernNav({
                             onOptionClick={() => {
                               setSelectedCourse(name)
                               if (course) openSub('course')
+                              onNavigate?.(name)
                             }}
                             renderAfterLabel={
                               selectedCourse === name ? (

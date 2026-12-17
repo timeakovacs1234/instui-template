@@ -35,10 +35,11 @@ export type DesktopWrapperProps = {
   tabs?: ReactNode // optional page tabs (Tabs)
   showFilters?: boolean // search, order by and the button that opens the Filters panel
   contentTabList?: ContentTabListConfig // optional in-page navigation, left of the content
+  // A nav item, sub navigation option or course menu item was chosen (all themes). Gets its label.
+  onNavigate?: (label: string) => void
   // Legacy only (the Canvas shell). Light and Dark ignore these.
   barActions?: ReactNode // buttons at the end of the top bar, next to the breadcrumb
   courseList?: TrayCourse[] // courses in the Courses tray
-  onNavigate?: (label: string) => void // a global nav item without a tray was chosen
   onOpenCourse?: (course: TrayCourse) => void // a course was chosen in the Courses tray
 }
 

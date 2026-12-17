@@ -5,7 +5,15 @@ import { useSurfaceTokens } from './appTheme'
 // Legacy secondary navigation: the course menu as a column of plain blue links, with an eye icon on
 // unpublished items (Canvas today). The page you are on is dark text with a bar at its start edge.
 // Light and Dark show this menu in the Courses sub navigation of the global nav instead (see GlobalNav).
-export default function LegacyCourseMenu({ course, id }: { course: CourseNav; id?: string }) {
+export default function LegacyCourseMenu({
+  course,
+  id,
+  onNavigate,
+}: {
+  course: CourseNav
+  id?: string
+  onNavigate?: (label: string) => void
+}) {
   const t = useSurfaceTokens()
   return (
     <nav
@@ -36,7 +44,10 @@ export default function LegacyCourseMenu({ course, id }: { course: CourseNav; id
               href="#"
               variant="standalone"
               aria-current={item.current ? 'page' : undefined}
-              onClick={(e: { preventDefault: () => void }) => e.preventDefault()}
+              onClick={(e: { preventDefault: () => void }) => {
+                e.preventDefault()
+                onNavigate?.(item.label)
+              }}
               themeOverride={
                 item.current ? { textColor: t.textColor, textHoverColor: t.textColor, fontWeight: 700 } : undefined
               }

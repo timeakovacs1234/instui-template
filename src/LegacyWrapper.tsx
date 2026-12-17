@@ -96,7 +96,7 @@ export default function LegacyWrapper({
         )}
 
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
-          {course && menuOpen && <LegacyCourseMenu course={course} id="course-navigation" />}
+          {course && menuOpen && <LegacyCourseMenu course={course} id="course-navigation" onNavigate={onNavigate} />}
 
           <div style={{ flex: 1, minWidth: 0, boxSizing: 'border-box', padding: `${t.space.xl} ${t.space.xxl} ${t.space.xxl}` }}>
             <div style={{ display: 'flex', justifyContent: fullWidth ? 'stretch' : 'center', gap: `calc(${t.space.xxl} * 1.5)` }}>
