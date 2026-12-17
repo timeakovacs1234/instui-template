@@ -1,9 +1,11 @@
-# Builds the template and publishes it to GitHub Pages on every push to main (preview of the template).
-name: Publish template preview
+# Builds the prototype and publishes it to GitHub Pages on every push to canvas-redesign or main.
+# It can also be started by hand: GitHub > Actions > "Publish to GitHub Pages" > Run workflow.
+# The build uses a relative base path (see vite.config.ts), so it works under any repository name.
+name: Publish to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [canvas-redesign, main]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx vite build --base=/instui-template/
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
