@@ -24,3 +24,11 @@ export const SAMPLE_COURSE: CourseNav = {
     { label: 'Lucid (Whiteboard)' }, { label: 'Settings' },
   ],
 }
+
+// The sample course menu with one item marked as the page you are on. Course pages pass this to the
+// wrapper as `course`, so the menu shows the right current item. Sample data only.
+export const SAMPLE_COURSE_NAME = 'CS101: Intro to Computer Science'
+export const courseNavFor = (current: string): CourseNav => ({
+  name: SAMPLE_COURSE_NAME,
+  items: SAMPLE_COURSE.items.map((i) => ({ ...i, current: i.label === current })),
+})

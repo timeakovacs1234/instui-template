@@ -93,7 +93,7 @@ export default function IndexPage() {
 
 function PageTable({ pages, caption }: { pages: PageEntry[]; caption: string }) {
   return (
-    <Table caption={() => caption} themeOverride={transparent}>
+    <Table caption={() => caption} layout="fixed" themeOverride={transparent}>
       <Table.Head themeOverride={transparent}>
         <Table.Row themeOverride={transparent}>
           <Table.ColHeader id="title" themeOverride={transparent}>Page</Table.ColHeader>

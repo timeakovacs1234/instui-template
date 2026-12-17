@@ -37,14 +37,33 @@ export type PageEntry = {
 const load = (importer: () => Promise<{ default: ComponentType }>) => lazy(importer)
 
 export const PAGES: PageEntry[] = [
-  // Add entries here, grouped by archetype. Example:
-  // {
-  //   id: 'course-list', title: 'Courses', archetype: 'list-view', route: '/list-view/course-list',
-  //   mvp: true, status: 'drafted', navLabel: 'Course catalog',
-  //   component: load(() => import('./list-view/CourseList')),
-  // },
+  // Scaffold samples, one per archetype. Delete a sample once a real page covers the same ground.
+  {
+    id: 'sample-list-view', title: 'Course catalog', archetype: 'list-view', route: '/list-view/example',
+    mvp: false, status: 'drafted', sample: true, navLabel: 'Course catalog',
+    component: load(() => import('./list-view/ExampleListView')),
+  },
+  {
+    id: 'sample-detail-view', title: 'Course home', archetype: 'detail-view', route: '/detail-view/example',
+    mvp: false, status: 'drafted', sample: true, navLabel: 'Home',
+    component: load(() => import('./detail-view/ExampleDetailView')),
+  },
+  {
+    id: 'sample-settings-form', title: 'Course settings', archetype: 'settings-form', route: '/settings-form/example',
+    mvp: false, status: 'drafted', sample: true, navLabel: 'Settings',
+    component: load(() => import('./settings-form/ExampleSettingsForm')),
+  },
+  {
+    id: 'sample-dashboard', title: 'Dashboard', archetype: 'dashboard', route: '/dashboard/example',
+    mvp: false, status: 'drafted', sample: true, navLabel: 'Dashboard',
+    component: load(() => import('./dashboard/ExampleDashboard')),
+  },
+  {
+    id: 'sample-editor', title: 'Edit page', archetype: 'editor', route: '/editor/example',
+    mvp: false, status: 'drafted', sample: true, navLabel: 'Pages',
+    component: load(() => import('./editor/ExampleEditor')),
+  },
 ]
-void load // keeps the helper in use while the list is empty
 
 // The page that opens when a nav item with this label is chosen, if one is built.
 export const pageForNavLabel = (label: string) => PAGES.find((p) => p.navLabel === label && p.component)

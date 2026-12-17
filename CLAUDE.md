@@ -13,7 +13,7 @@ steps in plain language and run commands for them where possible.
   (always), optional trailing area, and a user-opened utility panel (one at a time). Light and Dark
   use the Figma wrapper (`src/ModernWrapper.tsx`); Legacy is the Canvas shell as it is today
   (`src/LegacyWrapper.tsx`), see "Legacy" below.
-- Theme switcher (Legacy, Light, Dark) lives in `src/App.tsx`. Keep it on every design so the
+- Theme switcher (Legacy, Light, Dark) lives in the app shell, `src/App.tsx`. It is there for every page so the
   designer can check all three themes.
 - Rules from the guide: one wrapper per page, never nest. `fullWidth` for dashboards and
   tables, narrow for forms and reading pages. Modals, trays and drawers don't use the wrapper.
@@ -152,7 +152,7 @@ steps in plain language and run commands for them where possible.
   none) and then calls `onDismiss`, closes on Escape when `dismissible`, closes after `timeout`, can be closed
   from outside with `open={false}`, and takes a `margin` token. Gaps inside it are the spacing tokens. It has
   no live region: use the package `Alert` with `liveRegion` where a screen reader must announce a message.
-- A design branch must keep the theme context: `App.tsx` wraps the page in
+- The theme context must stay: `App.tsx` wraps the page in
   `AppThemeContext.Provider value={themeKey}` next to `InstUISettingsProvider`.
 - Cards, choice cards, card and table views, pills, filters, bulk bars and heading sizes: follow `docs/course-rollover-patterns.md`
   (patterns from the Course Rollover project, all built from theme tokens).
@@ -191,12 +191,43 @@ steps in plain language and run commands for them where possible.
 - Check a build: `npm run build`
 - Commit and push only when the owner asks. Git author is set for this repo only.
 
-## Branches: template and designs
+## Pages, routing and the registry (canvas-redesign)
 
-- `main` is the clean template. Never put a design on `main`.
-- Each design lives on its own branch cut from `main`, named for the design (for example
-  `course-rollover`). A design adds its own page file (for example `src/CourseRollover.tsx`) and
-  points `src/App.tsx` at it. Keep `DesktopWrapper`, `GlobalNav` and the theme switcher as they are.
-- Start a new design: `git checkout main && git pull && git checkout -b <design-name>`.
-- Improvements to the template itself (wrapper, nav, switcher, docs) go on `main`, then get merged
-  into the design branches that need them.
+This branch holds a click-through prototype of about 200 Canvas pages. Read `docs/page-archetypes.md` first.
+
+- `src/App.tsx` is the app shell. It renders once: theme providers, the one `DesktopWrapper` and the theme
+  switcher. Pages render inside it, so moving between pages keeps the nav's collapsed state, its open sub
+  navigation and the theme. Do not render `DesktopWrapper` in a page and do not edit `App.tsx` to add a page.
+- A page renders `<PageFrame {...wrapperProps}>content</PageFrame>` (`src/PageFrame.tsx`). The props are the
+  `DesktopWrapper` props.
+- Routing is hash based (`#/list-view/example`), so it works on GitHub Pages under any repository name.
+  `src/router.ts` has `hrefFor`, `navigate` and `useRoute`.
+- `src/pages/registry.ts` lists every page. A global nav item, Courses sub navigation option or course menu
+  item opens a page when a registry entry has that label as `navLabel`, and does nothing otherwise.
+- The index at `#/` lists the registry grouped by archetype, with filters for MVP and status.
+
+**How to add a page**
+1. Pick an archetype (list view, detail view, settings form, dashboard, editor).
+2. Copy that archetype's `Example*.tsx` to a new file in the same folder under `src/pages/`.
+3. Change it. One page per file.
+4. Add one entry to `PAGES` in `src/pages/registry.ts`. Nothing else needs editing.
+
+**Rule: every new page starts from an archetype.** Do not build a page from scratch. If none fits, ask the
+owner before adding a new archetype. Pages use `PageFrame` and the wrapper props the archetype uses, synthetic
+data only, InstUI components and theme tokens only, and must work in Legacy, Light and Dark. Set `mvp` and
+`status` honestly: `drafted` until the owner has looked at it, `reviewed` only when the owner says so.
+
+## Publishing
+
+`.github/workflows/pages.yml` builds the project and deploys it to GitHub Pages on every push to
+`canvas-redesign` and `main`, and on a manual run. The build uses a relative base path (`vite.config.ts`).
+The repository setting Pages > Source must be "GitHub Actions" and the `github-pages` environment must allow
+the `canvas-redesign` branch. Only the owner can change those on GitHub.
+
+## Branches
+
+- `main` is the clean template. Never put work on `main` unless the owner asks.
+- The prototype lives on `canvas-redesign`, cut from `main`. Single-screen designs, if any, still get their
+  own branch cut from `main`.
+- Improvements to the template itself (wrapper, nav, switcher, docs) go on `main`, then get merged into
+  `canvas-redesign`.

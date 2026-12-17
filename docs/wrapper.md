@@ -51,7 +51,7 @@ The Figma page is too large for one connector call: read it one section at a tim
 
 - `DesktopWrapper` picks the layout from the theme: Legacy gets `LegacyWrapper`, Light and Dark get `ModernWrapper`.
 - New props (Light and Dark only): `description`, `headerSlot`, `actions`, `tabs`, `showFilters`, `contentTabList` ({ title, items, current, onSelect }), plus the existing `trailingContent`, `trailingLabel`, `filterContent`, `fullWidth`, `course`, `activeNav`, `breadcrumb`.
-- `App.tsx` has a Layout box under the theme switcher to try the filter row, content tab list, trailing area and full width. The box moves left of an open panel.
+- Pages pass these props through `<PageFrame>` (see `docs/page-archetypes.md`); the app shell in `App.tsx` renders the one wrapper. The theme switcher moves left of an open panel.
 - Not built: the Mobile wrapper, notifications or AI content that comes from real data, and the Canvas wordmark (the package only has the mark, so the nav shows the mark and the word "Canvas").
 
 ## Legacy (Canvas today)
